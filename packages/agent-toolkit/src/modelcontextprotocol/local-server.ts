@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { createClerkClient } from '@clerk/backend';
-import { getEnvVariable } from '@clerk/shared/getEnvVariable';
+
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { default as yargs } from 'yargs';
 import { hideBin } from 'yargs/helpers';
@@ -39,8 +39,8 @@ const main = async () => {
     })
     .parse();
 
-  const SECRET_KEY = secretKey || getEnvVariable('CLERK_SECRET_KEY');
-  const API_URL = apiUrl || getEnvVariable('CLERK_API_URL');
+  const SECRET_KEY = secretKey || process.env.CLERK_SECRET_KEY;
+  const API_URL = apiUrl || process.env.CLERK_API_URL;
 
   const clerkClient = createClerkClient({
     secretKey: SECRET_KEY,

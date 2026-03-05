@@ -1,5 +1,5 @@
 {
-  "name": "@clerk/agent-toolkit",
+  "name": "@iflow-mcp/clerk-agent-toolkit",
   "version": "0.3.1",
   "description": "Clerk Toolkit for AI Agents",
   "homepage": "https://clerk.com/",
@@ -30,7 +30,7 @@
     }
   },
   "bin": {
-    "local-mcp": "./dist/modelcontextprotocol/local-server.js"
+    "iflow-mcp_clerk-agent-toolkit": "./dist/modelcontextprotocol/local-server.js"
   },
   "files": [
     "dist"
@@ -48,18 +48,21 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@clerk/backend": "workspace:^",
-    "@clerk/shared": "workspace:^",
+    "@clerk/backend": "^1.0.0",
+    "@clerk/shared": "^1.0.0",
     "@modelcontextprotocol/sdk": "1.25.2",
     "yargs": "17.7.2",
     "zod": "3.24.2"
   },
   "devDependencies": {
-    "@types/yargs": "^17.0.33"
+    "@types/node": "^25.3.3",
+    "@types/yargs": "^17.0.33",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "@langchain/core": "^0.3.6",
-    "ai": "^3.4.7 || ^4.0.0"
+    "ai": "3.4.7"
   },
   "peerDependenciesMeta": {
     "@langchain/core": {

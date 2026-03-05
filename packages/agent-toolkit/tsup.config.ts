@@ -13,7 +13,7 @@ export default defineConfig(overrideOptions => {
       'src/modelcontextprotocol/index.ts',
       'src/modelcontextprotocol/local-server.ts',
     ],
-    dts: true,
+    dts: false,
     clean: true,
     bundle: true,
     sourcemap: true,
