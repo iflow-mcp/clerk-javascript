@@ -3,22 +3,17 @@ import { createClerkClient } from '@clerk/backend';
 import type { AuthenticateRequestOptions, AuthOptions, GetAuthFnNoRequest } from '@clerk/backend/internal';
 import { getAuthObjectForAcceptedToken } from '@clerk/backend/internal';
 import { clerkFrontendApiProxy, DEFAULT_PROXY_PATH, matchProxyPath, stripTrailingSlashes } from '@clerk/backend/proxy';
-import type { ShouldProxyFn } from '@clerk/shared/proxy';
 import type { MiddlewareHandler } from 'hono';
 import { env } from 'hono/adapter';
+
+import type { FrontendApiProxyOptions } from './types';
 
 type ClerkEnv = {
   CLERK_SECRET_KEY: string;
   CLERK_PUBLISHABLE_KEY: string;
   CLERK_API_URL?: string;
   CLERK_API_VERSION?: string;
-  CLERK_PROXY_URL?: string;
 };
-
-export interface FrontendApiProxyOptions {
-  enabled: boolean | ShouldProxyFn;
-  path?: string;
-}
 
 export type ClerkMiddlewareOptions = Omit<AuthenticateRequestOptions, 'acceptsToken'> & {
   frontendApiProxy?: FrontendApiProxyOptions;
@@ -45,16 +40,12 @@ export type ClerkMiddlewareOptions = Omit<AuthenticateRequestOptions, 'acceptsTo
 export const clerkMiddleware = (options?: ClerkMiddlewareOptions): MiddlewareHandler => {
   return async (c, next) => {
     const clerkEnv = env<ClerkEnv>(c);
-    const secretKey = options?.secretKey || clerkEnv.CLERK_SECRET_KEY || '';
-    const publishableKey = options?.publishableKey || clerkEnv.CLERK_PUBLISHABLE_KEY || '';
-    const apiUrl = options?.apiUrl || clerkEnv.CLERK_API_URL;
-    const apiVersion = options?.apiVersion || clerkEnv.CLERK_API_VERSION;
     const {
+      secretKey = clerkEnv.CLERK_SECRET_KEY || '',
+      publishableKey = clerkEnv.CLERK_PUBLISHABLE_KEY || '',
+      apiUrl = clerkEnv.CLERK_API_URL,
+      apiVersion = clerkEnv.CLERK_API_VERSION,
       frontendApiProxy,
-      secretKey: _sk,
-      publishableKey: _pk,
-      apiUrl: _au,
-      apiVersion: _av,
       ...rest
     } = options || {};
 
