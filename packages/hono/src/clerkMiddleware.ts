@@ -81,10 +81,9 @@ export const clerkMiddleware = (options?: ClerkMiddlewareOptions): MiddlewareHan
         }
 
         if (!derivedProxyUrl) {
-          // Use requestUrl.origin directly instead of parsing forwarded headers.
-          // The backend's ClerkRequest already derives the correct origin from
-          // x-forwarded-* headers - is this sufficient?
-          derivedProxyUrl = `${requestUrl.origin}${proxyPath}`;
+          const protocol = (c.req.header('x-forwarded-proto') || '').split(',')[0].trim() || 'https';
+          const host = (c.req.header('x-forwarded-host') || '').split(',')[0].trim() || requestUrl.host;
+          derivedProxyUrl = `${protocol}://${host}${proxyPath}`;
         }
       }
     }
