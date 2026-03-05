@@ -27,13 +27,12 @@ testAgainstRunningApps({ withEnv: [appConfigs.envs.withEmailCodesProxy] })(
 
       // The Express wrapper mounts Hono at /api, so proxy requests go to /api/__clerk/...
       // Hono sees the path without the /api prefix, matching the default /__clerk proxy path.
-      const url = new URL('/api/__clerk/v1/environment', app.serverUrl);
+      const url = new URL('/api/__clerk/v1/client?_is_native=false', app.serverUrl);
       const res = await u.page.request.get(url.toString());
 
       expect(res.status()).toBe(200);
       const body = await res.json();
-      // The environment endpoint returns a JSON object with auth_config and other fields
-      expect(body).toHaveProperty('auth_config');
+      expect(body).toHaveProperty('response');
     });
 
     test('protected routes still require auth when proxy is enabled', async ({ page, context }) => {
