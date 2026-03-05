@@ -340,7 +340,7 @@ describe('Frontend API proxy handling', () => {
     expect(authenticateRequestMock).toHaveBeenCalledWith(
       expect.any(Request),
       expect.objectContaining({
-        proxyUrl: 'https://myapp.com/__clerk',
+        proxyUrl: '/__clerk',
       }),
     );
   });

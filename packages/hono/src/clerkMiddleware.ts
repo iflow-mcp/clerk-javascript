@@ -81,9 +81,7 @@ export const clerkMiddleware = (options?: ClerkMiddlewareOptions): MiddlewareHan
         }
 
         if (!derivedProxyUrl) {
-          const protocol = (c.req.header('x-forwarded-proto') || '').split(',')[0].trim() || 'https';
-          const host = (c.req.header('x-forwarded-host') || '').split(',')[0].trim() || requestUrl.host;
-          derivedProxyUrl = `${protocol}://${host}${proxyPath}`;
+          derivedProxyUrl = proxyPath;
         }
       }
     }
