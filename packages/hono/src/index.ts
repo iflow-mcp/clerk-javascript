@@ -1,5 +1,5 @@
 export { clerkMiddleware } from './clerkMiddleware';
-export type { ClerkMiddlewareOptions } from './clerkMiddleware';
+export type { ClerkMiddlewareOptions, FrontendApiProxyOptions } from './clerkMiddleware';
 
 export { getAuth } from './getAuth';
 
